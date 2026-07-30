@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:primeiro_app/Utilitarios/TiposFontes.dart';
+import 'package:primeiro_app/Utilitarios/tipos_fontes.dart';
 import 'package:primeiro_app/paginas/login.dart' show Login;
 
 class Login extends StatelessWidget {
