@@ -1,128 +1,92 @@
 import 'package:flutter/material.dart';
-import 'package:primeiro_app/Utilitarios/tipos_fontes.dart';
-import 'package:primeiro_app/paginas/login.dart' show Login;
+import '../utilitarios/tipografia.dart';
 
 class Cadastro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(24.0),
-      child: Center(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
         child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // --- ÍCONE DE VOLTAR (IGUAL AO SEU DESENHO) ---
-              Align(
-                alignment: Alignment.topLeft,
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_back, size: 28, color: Colors.black),
-                  onPressed: () {
-                    Navigator.pop(context); // Volta para a tela anterior (Login)
-                  },
-                ),
-              ),
-              const SizedBox(height: 16), // Espaço entre a seta e o título
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(width: 8),
-                  const Text(
-                    "Cadastrar-se",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 32),
-
-              // Boas-vindas
-              Text(
-                "Faça seu Cadastro aqui",
-                style: Tiposfontes.h1,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                "Coloque suas informações pessoal",
-                style: Tiposfontes.subititulo,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 32),
-
-              // Campo de Nome
-              const Text(
-                "Nome completo",
-                style: TextStyle(fontWeight: FontWeight.w500),
-              ),
-              const SizedBox(height: 8),
-              const TextField(
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: "Coloque seus nome completo",
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              // Campo de Email
-              const Text("Email", style: TextStyle(fontWeight: FontWeight.w500)),
-              const SizedBox(height: 8),
-              const TextField(
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: "seu@email.com",
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              // Campo de Senha
-              const Text("Senha", style: TextStyle(fontWeight: FontWeight.w500)),
-              const SizedBox(height: 8),
-              TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  suffixIcon: const Icon(Icons.visibility_off),
-                ),
-              ),
-
-              const SizedBox(height: 8),
-              // Campo de confirma senha
-              const Text(
-                "Confirma senha",
-                style: TextStyle(fontWeight: FontWeight.w500),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  suffixIcon: const Icon(Icons.visibility_off),
-                ),
-              ),
-              const SizedBox(height: 18),
-
-              // Botão Entrar / Registrar
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 55),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(40),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Icon(Icons.arrow_back),
                   ),
                 ),
-                child: const Text(
-                  "Registrar",
-                  style: TextStyle(fontSize: 18),
+                SizedBox(height: 32),
+
+                // Titulos
+                Text("Cadastre-se", style: Tipografia.h1),
+                SizedBox(height: 12),
+                Text("Crie uma conta e continue!", style: Tipografia.subtitulo),
+                SizedBox(height: 32),
+
+                // Campos
+                Text("Nome Completo", style: Tipografia.subtitulo),
+                TextField(
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                SizedBox(height: 16),
+                Text("Email", style: Tipografia.subtitulo),
+                TextField(
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 16),
+                Text("Senha", style: Tipografia.subtitulo),
+                TextField(
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    suffixIcon: Icon(Icons.visibility_off),
+                  ),
+                  obscureText: true,
+                ),
+                SizedBox(height: 16),
+                Text("Confirmar Senha", style: Tipografia.subtitulo),
+                TextField(
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    suffixIcon: Icon(Icons.visibility_off),
+                  ),
+                  obscureText: true,
+                ),
+
+                // Botões
+                SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: Text("Cadastrar", style: Tipografia.subtitulo),
+                ),
+              ],
+            ),
           ),
         ),
       ),
