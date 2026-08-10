@@ -19,33 +19,48 @@ class _LoginState extends State<Login> {
   final emailControlador = TextEditingController();
   final senhaControlador = TextEditingController();
 
+  // 1. Variável criada para controlar o estado de visibilidade
+  bool isObscure = true;
+
   Future<void> fazerLogin() async {
-    var url = Uri.http("10.112.4.33", "login");
+    var url = Uri.http("10.112.4.33", "/api/login");
     var resposta = await http.post(
-        url,
+      url,
       headers: {
-          "content-Type": "application/json",
+        "content-Type": "application/json",
       },
-      body: jsonEncode({'email':emailControlador.text, 'senha':senhaControlador.text,}),
+      body: jsonEncode({'email': emailControlador.text, 'senha': senhaControlador.text}),
     );
 
-
-
-        if (resposta.statusCode != 200) {
+    if (resposta.statusCode != 200) {
       var dados = jsonDecode(resposta.body);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("${dados["message"]?? "Erro ao logar"}")),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("${dados["message"] ?? "Erro ao logar"}")),
+        );
+      }
       return;
     }
 
-
-    Navigator.push(
-     context,
-      MaterialPageRoute(builder: (build) =>  Dashboard()),
-   );
+    if (mounted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (build) => Dashboard()),
+      );
+    }
   }
 
+  // 2. Função que retorna o ícone correto baseado no valor de isObscure
+  Icon obterIconeSenha() {
+    return isObscure ? const Icon(Icons.visibility_off) : const Icon(Icons.visibility);
+  }
+
+  // 3. Função para trocar o valor de isObscure
+  void alternarVisibilidadeSenha() {
+    setState(() {
+      isObscure = !isObscure;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,17 +73,17 @@ class _LoginState extends State<Login> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(children: [FlutterLogo(size: 18), Text("ChatSENAC")]),
-                SizedBox(height: 32),
+                Row(children: [const FlutterLogo(size: 18), const Text("ChatSENAC")]),
+                const SizedBox(height: 32),
 
                 // Titulos
                 Text("Entre na sua Conta", style: Tipografia.h1),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 Text(
                   "Coloque o seu email e senha para logar",
                   style: Tipografia.subtitulo,
                 ),
-                SizedBox(height: 32),
+                const SizedBox(height: 32),
 
                 // Campos
                 Text("Email", style: Tipografia.subtitulo),
@@ -80,19 +95,25 @@ class _LoginState extends State<Login> {
                     ),
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Text("Senha", style: Tipografia.subtitulo),
+
+                // Campo de Senha Modificado
                 TextField(
                   controller: senhaControlador,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    suffixIcon: Icon(Icons.visibility_off),
+                    // SuffixIcon modificado para aceitar o clique e rodar as funções solicitadas
+                    suffixIcon: IconButton(
+                      icon: obterIconeSenha(),
+                      onPressed: alternarVisibilidadeSenha,
+                    ),
                   ),
-                  obscureText: true,
+                  obscureText: isObscure, // Valor dinâmico baseado no estado
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 InkWell(
                   onTap: () {},
                   child: Text(
@@ -101,7 +122,7 @@ class _LoginState extends State<Login> {
                     style: Tipografia.link,
                   ),
                 ),
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
                 // Botões
                 ElevatedButton(
                   onPressed: fazerLogin,
@@ -111,13 +132,13 @@ class _LoginState extends State<Login> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   child: Text("Entrar", style: Tipografia.subtitulo),
                 ),
-                SizedBox(height: 24),
-                Text("Ou", textAlign: TextAlign.center),
-                SizedBox(height: 16),
+                const SizedBox(height: 24),
+                const Text("Ou", textAlign: TextAlign.center),
+                const SizedBox(height: 16),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
@@ -136,7 +157,7 @@ class _LoginState extends State<Login> {
                     ],
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -162,7 +183,7 @@ class _LoginState extends State<Login> {
                     ],
                   ),
                 ),
-                SizedBox(height: 54),
+                const SizedBox(height: 54),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 6,
@@ -187,3 +208,7 @@ class _LoginState extends State<Login> {
     );
   }
 }
+
+
+
+

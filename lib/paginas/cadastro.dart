@@ -1,8 +1,61 @@
-import 'package:flutter/material.dart';
-import '../utilitarios/tipografia.dart';
+import 'dart:convert';
 
-class Cadastro extends StatelessWidget {
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import '../utilitarios/tipografia.dart';
+import 'dashboard.dart';
+
+class Cadastro extends StatefulWidget {
   const Cadastro({super.key});
+
+  @override
+  State<Cadastro> createState() => _CadastroState();
+}
+
+class _CadastroState extends State<Cadastro> {
+  final nomeControlador = TextEditingController();
+  final emailControlador = TextEditingController();
+  final senhaControlador = TextEditingController();
+  final confirmarSenhaControlador = TextEditingController();
+
+  Future<void> fazerCadastro() async {
+    if (confirmarSenhaControlador.text != senhaControlador.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("senhas não estao parecidas")),
+
+      );
+      return;
+    }
+
+    var url = Uri.http("10.112.4.33", "/api/cadastro");
+    var resposta = await http.post(
+      url,
+      headers: {"content-Type": "application/json"},
+      body: jsonEncode({
+        'nome':  nomeControlador.text,
+        'email': emailControlador.text,
+        'senha': senhaControlador.text,
+
+      }),
+    );
+
+    if (resposta.statusCode != 201) {
+      var dados = jsonDecode(resposta.body);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("${dados["message"] ?? "Erro ao Cadastro"}")),
+        );
+      }
+      return;
+    }
+
+    if (mounted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (build) => Dashboard()),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +88,7 @@ class Cadastro extends StatelessWidget {
                 // Campos
                 Text("Nome Completo", style: Tipografia.subtitulo),
                 TextField(
+                  controller: nomeControlador,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -44,6 +98,7 @@ class Cadastro extends StatelessWidget {
                 SizedBox(height: 16),
                 Text("Email", style: Tipografia.subtitulo),
                 TextField(
+                  controller: emailControlador,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -53,6 +108,7 @@ class Cadastro extends StatelessWidget {
                 SizedBox(height: 16),
                 Text("Senha", style: Tipografia.subtitulo),
                 TextField(
+                  controller: senhaControlador,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -64,6 +120,7 @@ class Cadastro extends StatelessWidget {
                 SizedBox(height: 16),
                 Text("Confirmar Senha", style: Tipografia.subtitulo),
                 TextField(
+                  controller: confirmarSenhaControlador,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -76,7 +133,7 @@ class Cadastro extends StatelessWidget {
                 // Botões
                 SizedBox(height: 24),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: fazerCadastro,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
                     foregroundColor: Colors.white,
