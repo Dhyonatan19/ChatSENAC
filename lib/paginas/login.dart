@@ -41,11 +41,13 @@ class _LoginState extends State<Login> {
       }
       return;
     }
+    var dados = jsonDecode(resposta.body);
+    var nomeUsuario = dados["nomeUsuario"]?? "Usuario";
 
     if (mounted) {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (build) => Dashboard()),
+        MaterialPageRoute(builder: (build) => Dashboard(nomeUsuario: nomeUsuario,)),
       );
     }
   }

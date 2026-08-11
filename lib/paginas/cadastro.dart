@@ -52,7 +52,7 @@ class _CadastroState extends State<Cadastro> {
     if (mounted) {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (build) => Dashboard()),
+        MaterialPageRoute(builder: (build) => Dashboard(nomeUsuario: '',)),
       );
     }
   }
