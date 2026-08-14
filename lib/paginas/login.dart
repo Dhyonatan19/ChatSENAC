@@ -23,7 +23,8 @@ class _LoginState extends State<Login> {
   bool isObscure = true;
 
   Future<void> fazerLogin() async {
-    var url = Uri.http("10.112.4.33", "/api/login");
+    const baseUrl = String.fromEnvironment("API_URL"); gitggg
+    var url = Uri.http("baseUrl", "/api/login");
     var resposta = await http.post(
       url,
       headers: {
